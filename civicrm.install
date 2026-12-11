@@ -93,21 +93,21 @@ function civicrm_requirements($phase) {
         );
         return $requirements;
       }
-      $vc = new CRM_Utils_VersionCheck();
-      $vc->initialize();
-      if (isset($vc->versionInfo['patch'])) {
-        if ($vc->versionInfo['patch']['severity'] == 'critical') {
+      $localVersion = \CRM_Utils_System::version();
+      $versionMessages = \CRM_Utils_VersionCheck::getMessages();
+      if (isset($versionMessages['patch'])) {
+        if ($versionMessages['patch']['severity'] == 'critical') {
           $severity = REQUIREMENT_ERROR;
         }
         else {
           $severity = REQUIREMENT_WARNING;
         }
-        $value = $vc->localVersion . ': ' . $vc->versionInfo['patch']['title'];
-        $description = $vc->versionInfo['patch']['message'];
+        $value = $localVersion . ': ' . $versionMessages['patch']['title'];
+        $description = $versionMessages['patch']['message'];
       }
       else {
         $severity = REQUIREMENT_OK;
-        $value = $vc->localVersion;
+        $value = $localVersion;
         $description = NULL;
       }
       $requirements['civicrm'] = array(
